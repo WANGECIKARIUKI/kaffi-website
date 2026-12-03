@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+
+:root {
+  /* KAFFI Brand Colours */
+  --cream: #f5f0e8;
+  --cream-dark: #eee7dc;
+  --charcoal: #403c36;
+  --terracotta: #b96d54;
+  --terracotta-light: #f3e0d5;
+  --sage: #73836b;
+  --sage-light: #e4e9df;
+  --plum: #806b7b;
+  --plum-light: #ece5eb;
+
+  --muted: #77736d;
+  --line: rgba(64, 60, 54, 0.16);
+
+  --sans: 'Inter', sans-serif;
+  --heading: 'Poppins', sans-serif;
+  --serif: 'Playfair Display', serif;
+
+  font-family: var(--sans);
+  color: var(--charcoal);
+  background: var(--cream);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--sans);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--terracotta);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 4px;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
