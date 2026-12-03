@@ -107,6 +107,51 @@ const values = [
 function App() {
   const location = useLocation()
   const [expandedProgramme, setExpandedProgramme] = useState(null)
+  // Always show the welcome on a fresh app mount while we verify the intro.
+  // This avoids stale sessionStorage values accidentally skipping the overlay.
+  const [showWelcome, setShowWelcome] = useState(true)
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowWelcome(false), 2600)
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  // Reveal key public sections as they enter view. If reduced motion is enabled,
+  // the CSS keeps content visible and removes the transitions.
+  useEffect(() => {
+    if (location.pathname.startsWith('/admin') || location.pathname !== '/') return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const targets = document.querySelectorAll(
+      '.hero-content, .hero-image-wrapper, main > section, .programme-card, .community-recipient-grid article, .support-options-grid article, .public-event-card, .public-photo-grid figure'
+    )
+
+    targets.forEach((target) => target.classList.add('kaffi-reveal'))
+    document.documentElement.classList.add('kaffi-motion-enabled')
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('kaffi-revealed')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -45px 0px' }
+    )
+
+    targets.forEach((target) => observer.observe(target))
+
+    return () => {
+      observer.disconnect()
+      document.documentElement.classList.remove('kaffi-motion-enabled')
+      targets.forEach((target) => {
+        target.classList.remove('kaffi-reveal', 'kaffi-revealed')
+      })
+    }
+  }, [location.pathname])
+
   if (location.pathname.startsWith('/admin')) return <AdminRouter />
 
   // Keep the public homepage available at the root and show a clear page for unknown URLs.
@@ -136,6 +181,7 @@ function App() {
 
   return (
     <>
+      {showWelcome && <KaffiWelcome />}
       <header className="site-header">
         <a href="#home" className="brand" aria-label="KAFFI home">
           <span className="brand-mark" aria-hidden="true">
@@ -842,6 +888,22 @@ function App() {
 
       <FloatingActions />
     </>
+  )
+}
+
+function KaffiWelcome() {
+  return (
+    <div className="kaffi-welcome" role="status" aria-label="Welcome to KAFFI">
+      <div className="kaffi-welcome-inner">
+        <svg className="kaffi-welcome-thread" viewBox="0 0 180 180" aria-hidden="true">
+          <path d="M90 12 C130 18 161 48 166 88 C171 128 141 160 101 166 C61 172 24 143 15 105 C6 67 32 28 69 16 C83 12 97 12 110 16" />
+          <path className="kaffi-welcome-leaf" d="M91 91 C75 72 53 74 48 55 C70 53 88 66 91 91 C103 70 123 67 136 51 C137 75 117 91 91 91" />
+        </svg>
+        <div className="kaffi-welcome-wordmark">KAFFI</div>
+        <p>Humanity in action.</p>
+        <span>DIGNITY <i>·</i> HOPE <i>·</i> COMPASSION</span>
+      </div>
+    </div>
   )
 }
 
